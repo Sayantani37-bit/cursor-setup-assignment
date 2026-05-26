@@ -53,18 +53,132 @@ I pushed the local repository changes to the remote GitHub repository using Git 
 
 Issues Faced and Solutions
 
-Issue 1: Git Was Not Installed
+1. Git Was Not Installed
 
 Solution:  
 I downloaded and installed Git from the official Git website:  
 https://git-scm.com/install/windows
 
-### Issue 2: GitHub Authentication Issue
+Challenges I. How I Solved Them
 
-Solution:  
-I completed GitHub authentication through browser login and granted the required permissions to Cursor IDE and Git.
+2. Git Command Was Not Working
 
-### Issue 3: Extensions Were Not Visible in Cursor IDE
+The Problem:
 
-Solution:  
-I restarted Cursor IDE and reopened the Extensions panel. After restarting, the extensions became visible, and the installation worked correctly.
+When I tried to use Git commands like
+
+```git init```
+
+my terminal gave me an error message that said
+
+'git' is not recognized as an external command
+
+What Was Causing This:
+
+I realized that Git was either not installed properly or the path to the Git installation was not added to my Windows settings.
+
+How I Fixed It:
+
+* I. Installed Git from the official Git website.
+
+* I added the path to the Git installation to my Windows settings manually.
+
+* I restarted my Cursor IDE and terminal after installation.
+
+* I checked to see if Git was working by using
+
+git --version and it 
+
+3. Unable to Change System Settings
+
+The Problem:
+
+When I tried to add Git to my system settings I could not save my changes because I did not have permission.
+
+What Was Causing This:
+
+I needed to be an administrator to make changes to my system settings.
+
+How I Fixed It:
+
+* I added the path to Git in the "User Variables" section of the "System Variables" section.
+
+* I restarted my Cursor IDE after making the changes.
+
+* This allowed me to use Git commands without needing to be an administrator.
+
+4. Git Repository Was Created in the Wrong Folder
+
+The Problem:
+
+When I used the command
+
+Git started tracking all sorts of system files that I did not want it to track, like
+
+* AppData
+
+* Chrome Cache
+
+* Windows files
+
+I also got a lot of warning messages in my terminal.
+
+ What Was Causing This:
+
+I had accidentally created my Git repository in the folder, which was
+
+“C:\Users\TANI" instead of my project folder.
+
+How I Fixed It:
+
+* I deleted the Git folder from my user directory.
+
+* I opened my project folder in Cursor IDE, which is “C:\Users\TANI\. cursor\cursor-setup-assignment”
+* I created a new Git repository in the correct folder using
+“git init” This stopped Git from tracking all those system files that I did not want it to track.
+
+5. Git Commit Identity Error
+
+ The Problem:
+
+When I tried to commit my changes Git gave me an error message that said
+
+“Please tell me who you are."
+
+What Was Causing This:
+
+I had not told Git who I was, which means I had not set up my Git username and email.
+How I Fixed It:
+
+I set up my Git username and email using
+
+git config --global user.name "Sayantani De"
+
+git config --global user.email "your-email@example.com"
+
+After I did this I was able to commit my changes without any problems.
+
+6. GitHub Authentication and Upload Process
+
+The Problem:
+
+I was confused about how to connect my repository to GitHub and upload my files.
+
+ What Was Causing This:
+
+I had not connected my repository to my GitHub repository.
+
+How I Fixed It:
+
+* I added the link to my GitHub repository using
+
+git remote add origin REPOSITORY_LINK
+
+* I renamed my branch to "main" using
+git branch -M main
+
+* I uploaded my files to GitHub using
+
+git push -u origin
+
+* I logged in to my GitHub account through my browser to complete the authentication process.
